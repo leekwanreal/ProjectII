@@ -49,11 +49,17 @@ tools/    render-diagrams.js, render-swimlanes.js, screenshots.js
 report/   Báo cáo LaTeX (XeLaTeX) -> Bao_Cao_Project2_NguyenLeQuan_20235199.pdf
 ```
 
-## Biên dịch báo cáo
+## Biên dịch báo cáo và slide
 
 ```bash
-cd report
-latexmk -xelatex main.tex
+cd report && latexmk -xelatex main.tex               # báo cáo
+cd slides && latexmk -xelatex slides.tex             # slide đầy đủ (5 phần)
+cd slides && latexmk -xelatex slides_den_phan2.tex   # slide rút gọn: Phần 1 – 2
 ```
 
 Hoặc dùng recipe **latexmk (XeLaTeX)** của LaTeX Workshop đã cấu hình trong `.vscode/settings.json`.
+`latexmkrc` trong `report/` và `slides/` tự xoá mọi file phụ sau khi biên dịch, chỉ giữ `.tex` và `.pdf` (biên dịch lỗi thì giữ `.log`).
+
+## Demo
+
+Kịch bản demo từng bước, đối chiếu với từng yêu cầu của đề bài: [docs/demo/kich_ban_demo.md](docs/demo/kich_ban_demo.md).

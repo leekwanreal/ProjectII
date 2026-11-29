@@ -1,4 +1,33 @@
 # latexmk: biên dịch bằng XeLaTeX (Unicode tiếng Việt + phông Times New Roman)
 $pdf_mode = 5;   # 5 = xelatex
-$xelatex = "xelatex -synctex=1 -interaction=nonstopmode -file-line-error %O %S";
-@generated_exts = (@generated_exts, "synctex.gz", "xdv", "lol");
+$xelatex = "xelatex -interaction=nonstopmode -file-line-error %O %S";
+
+# Sau mỗi lần biên dịch chỉ giữ lại file .tex và .pdf: xoá toàn bộ file phụ.
+# Nếu biên dịch lỗi thì giữ lại file .log để xem nguyên nhân.
+# latexmk chỉ đọc ./latexmkrc ở thư mục hiện hành, nên ghi nhớ thư mục đó ngay lúc đọc
+# (latexmk -cd có thể đổi thư mục giữa chừng). Dùng opendir thay cho glob vì đường dẫn
+# có dấu cách ("PROJECT II").
+use Cwd qw(getcwd);
+my $clean_dir = getcwd();
+END {
+  my $failed = $? != 0;
+  my %junk = map { $_ => 1 } qw(aux fls fdb_latexmk xdv synctex.gz synctex nav snm toc out vrb
+                                lof lot lol bbl blg bcf run.xml idx ind ilg);
+  $junk{log} = 1 unless $failed;
+  my $clean = sub {
+    my ($dir, $only_aux) = @_;
+    opendir(my $dh, $dir) or return;
+    for my $f (readdir $dh) {
+      next unless $f =~ /^[^.].*?\.(synctex\.gz|run\.xml|[^.]+)$/;
+      my $ext = $1;
+      unlink "$dir/$f" if $only_aux ? $ext eq 'aux' : $junk{$ext};
+    }
+    closedir $dh;
+  };
+  $clean->($clean_dir, 0);
+  # .aux của các chương \include nằm trong thư mục con
+  if (opendir(my $dh, $clean_dir)) {
+    for my $d (grep { !/^\./ && -d "$clean_dir/$_" } readdir $dh) { $clean->("$clean_dir/$d", 1); }
+    closedir $dh;
+  }
+}

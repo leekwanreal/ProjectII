@@ -245,6 +245,12 @@
   \end{columns}
 \end{frame}
 
+\begin{frame}{Tuần tự: Xếp lớp và phê duyệt vượt sĩ số}
+  \centering\includegraphics[width=\linewidth,height=0.74\textheight,keepaspectratio]{seq_04_xeplop_pheduyet}
+  \par\vspace{4pt}
+  \small Quy tắc nằm ở \texttt{rules.js} (\texttt{placementDecision}, \texttt{proposeResolution}); \texttt{EnrollmentService} bọc mọi thao tác ghi trong \textbf{BEGIN … COMMIT} để không bao giờ có lớp “nửa tách”.
+\end{frame}
+
 \begin{frame}{Vòng đời của Lớp học và Hồ sơ đăng ký}
   \begin{columns}[c]
     \begin{column}{0.27\linewidth}
@@ -261,6 +267,24 @@
         \item \emph{Sĩ số} (tính toán): chưa đủ, đủ mở, đầy, chờ duyệt, vượt
       \end{itemize}
       \textbf{Hồ sơ:} chờ nộp phí → đã nộp → đã thi → đã xếp lớp (hoặc chờ duyệt sĩ số)
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Biểu đồ lớp miền nghiệp vụ}
+  \begin{columns}[c]
+    \begin{column}{0.64\linewidth}
+      \centering\includegraphics[width=\linewidth,height=0.84\textheight,keepaspectratio]{cls_01_domain}
+    \end{column}
+    \begin{column}{0.34\linewidth}
+      \small
+      \begin{itemize}
+        \item \textbf{Registration} là trung tâm: nối Học viên – Khoá học – Thanh toán – Bài thi – Lớp
+        \item \textbf{Class} tự tính \texttt{minSize}, \texttt{maxSize}, \texttt{capacityState}, \texttt{canOpen} theo hình thức
+        \item \textbf{ApprovalRequest} gắn với lớp, do Lãnh đạo (\texttt{StaffUser}) duyệt
+        \item Lớp tách ra giữ liên kết “tách từ” lớp gốc
+        \item \textbf{ChatSession} – \textbf{ChatMessage}: lưu toàn bộ hội thoại
+      \end{itemize}
     \end{column}
   \end{columns}
 \end{frame}
@@ -326,6 +350,10 @@ function placementDecision({ cls, enrolled, registration, studentLevel, reason }
 \end{frame}
 
 % =====================================================================
+% Bản rút gọn (slides_den_phan2.tex định nghĩa \ChiDenPhanHai) dừng ở đây,
+% bỏ qua Phần 3 – 5 và nhảy thẳng tới trang cảm ơn.
+\ifdefined\ChiDenPhanHai\else
+
 \section{Kết quả cài đặt}
 
 \begin{frame}{Chức năng 1 – Quảng bá thông tin lớp học}
@@ -370,6 +398,22 @@ function placementDecision({ cls, enrolled, registration, studentLevel, reason }
   \small Hồ sơ đi qua 4 bước: \textbf{Đăng ký → Nộp học phí → Kiểm tra đầu vào → Xếp lớp}. Bài thi chấm tự động, quy đổi CEFR (A1–C1); đáp án không bao giờ gửi về trình duyệt.
 \end{frame}
 
+\begin{frame}{Kết quả kiểm tra đầu vào chuyển về văn phòng}
+  \begin{columns}[c]
+    \begin{column}{0.63\linewidth}
+      \shot{10_ho_so}
+    \end{column}
+    \begin{column}{0.35\linewidth}
+      \begin{itemize}
+        \item Nộp bài xong, hồ sơ chuyển sang \textbf{“Đã thi – chờ xếp lớp”} kèm trình độ CEFR và điểm
+        \item Giáo vụ lọc theo trạng thái: chờ nộp phí, chờ thi, chờ xếp lớp, chờ duyệt sĩ số…
+        \item Thu \textbf{tiền mặt tại quầy} cho hồ sơ chưa nộp phí
+        \item Nút \textbf{Xếp lớp} mở danh sách lớp gợi ý theo trình độ, hình thức, ca học
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
 \begin{frame}{Chức năng 4 – Chat room tư vấn thời gian thực}
   \begin{columns}[c]
     \begin{column}{0.49\linewidth}\shot{16_chat_hoc_vien_nhan_tin}\\[2pt] {\scriptsize Phía học viên: widget chat}\end{column}
@@ -407,6 +451,65 @@ function placementDecision({ cls, enrolled, registration, studentLevel, reason }
   \end{columns}
   \vspace{6pt}
   \small Ví dụ trong dữ liệu mẫu: lớp 30 + 3 hồ sơ chờ, phòng 40 chỗ → đề xuất \textbf{giữ ngoại lệ}; lớp 30 + 12 → đề xuất \textbf{chia đều 21 + 21} (phòng 35 chỗ không đủ để giữ).
+\end{frame}
+
+\begin{frame}{Lập lịch học, phân phòng và mở lớp}
+  \begin{columns}[c]
+    \begin{column}{0.6\linewidth}
+      \shot{13_chi_tiet_lop}
+    \end{column}
+    \begin{column}{0.38\linewidth}
+      \small
+      \begin{itemize}
+        \item Chọn giảng viên, phòng, ô \textbf{thứ × ca} trên lưới lịch
+        \item Chặn \textbf{trùng phòng}, \textbf{trùng giảng viên} cùng thứ – ca (BR-05)
+        \item Lớp online không gắn phòng
+        \item \textbf{Mở lớp} chỉ khi đủ ngưỡng 10 / 20, hết tờ trình chờ, offline đã có phòng đủ chỗ (BR-08)
+        \item Vòng đời: tuyển sinh → đang học → kết thúc; huỷ lớp thì học viên về hàng chờ
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =====================================================================
+\section{Đối chiếu yêu cầu và demo}
+
+\begin{frame}{Đối chiếu từng yêu cầu của đề bài}
+  \scriptsize
+  \renewcommand{\arraystretch}{1.32}
+  \begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{4.6cm}|>{\raggedright\arraybackslash}X|c|}
+    \hline
+    \headrow \hd{Yêu cầu trong đề bài} & \hd{Hệ thống đáp ứng} & \hd{Demo} \\ \hline
+    \textbf{CN1} Quảng bá lớp, phân loại Online/Offline & 8 khoá: lộ trình, chuẩn đầu ra, học phí, giảng viên; nhãn Online/Offline & B1 \\ \hline
+    \textbf{CN3} Tra cứu danh sách lớp & Lọc 7 tiêu chí; thanh sĩ số có vạch ngưỡng mở lớp & B2 \\ \hline
+    \textbf{CN2} Nhận đăng ký & Kiểm tra dữ liệu hai phía, cấp mã hồ sơ, chống đăng ký trùng & B3 \\ \hline
+    Thu học phí rồi mới kiểm tra đầu vào & Thanh toán mô phỏng / tiền mặt; chưa nộp phí mà gọi API thi → 403 & B3 \\ \hline
+    \textbf{CN4} Chat room tư vấn & Socket.IO: hàng đợi, nhận phiên, đang soạn tin, lưu lịch sử & B4 \\ \hline
+    Kết quả về văn phòng để xếp lớp & Tab “Chờ xếp lớp”, gợi ý theo CEFR, lệch trình độ phải ghi lý do & B5 \\ \hline
+    Online không ít hơn 10 học viên & 9: không mở được lớp · 10: mở được & B5a \\ \hline
+    Offline đủ 20 mới mở, tối đa 30 & 19: không mở được · 20: mở được · đủ 30: không tự xếp thêm & B5b, 5d \\ \hline
+    Vượt 30: Lãnh đạo quyết định tách lớp & Tự lập tờ trình; giáo vụ không duyệt được; Lãnh đạo tách / giữ / từ chối & B5d, 6 \\ \hline
+    Lập lịch, phân phòng lớp Offline & Chặn trùng phòng / giảng viên; chưa có phòng thì không mở lớp & B5e \\ \hline
+    Theo dõi quá trình đào tạo & Vòng đời lớp, danh sách học viên, dashboard, phễu tuyển sinh & B5, 6 \\ \hline
+  \end{tabularx}
+\end{frame}
+
+\begin{frame}{Lộ trình demo trực tiếp (khoảng 15 phút)}
+  \footnotesize
+  \renewcommand{\arraystretch}{1.12}
+  \begin{tabularx}{\linewidth}{|c|>{\raggedright\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{3.6cm}|}
+    \hline
+    \headrow \hd{Bước} & \hd{Vai trò} & \hd{Thao tác} & \hd{Chứng minh} \\ \hline
+    1 & Khách (cửa sổ A) & Trang chủ, danh mục khoá học, lộ trình và các lớp đang mở & CN1 \\ \hline
+    2 & Khách & Lọc lớp Online/Offline, ca, trình độ, còn chỗ & CN3, ngưỡng 10 / 20 \\ \hline
+    3 & Khách & Đăng ký → nộp học phí → làm bài kiểm tra → nhận trình độ CEFR & CN2, thu phí trước khi thi \\ \hline
+    4 & Khách $\leftrightarrow$ Tư vấn viên (A $\leftrightarrow$ B) & Mở phiên chat, tư vấn viên nhận phiên, nhắn tin hai chiều & CN4 \\ \hline
+    5 & Giáo vụ (cửa sổ B) & Xếp lớp 9→10 (online), 19→20 (offline), học viên thứ 31; lập lịch – phân phòng & Quy tắc sĩ số, lịch – phòng \\ \hline
+    6 & Lãnh đạo (cửa sổ B) & Duyệt 3 tờ trình: chia đều 21 + 21, giữ ngoại lệ, từ chối & Vượt 30 do Lãnh đạo quyết định \\ \hline
+  \end{tabularx}
+  \vspace{6pt}
+
+  \centering\colorbox{soft}{\parbox{0.92\linewidth}{\centering Dữ liệu mẫu: 8 khoá, 20 lớp, $\sim$410 hồ sơ phủ mọi trạng thái · tài khoản \texttt{giaovu}, \texttt{lanhdao}, \texttt{tuvan1} / \texttt{123456}}}
 \end{frame}
 
 % =====================================================================
@@ -468,6 +571,8 @@ function placementDecision({ cls, enrolled, registration, studentLevel, reason }
     \end{column}
   \end{columns}
 \end{frame}
+
+\fi % hết phần chỉ có trong bản đầy đủ
 
 \begin{frame}[plain]
   \begin{tikzpicture}[remember picture,overlay]
