@@ -62,4 +62,4 @@ Hoặc dùng recipe **latexmk (XeLaTeX)** của LaTeX Workshop đã cấu hình 
 
 ## Demo
 
-Kịch bản demo từng bước, đối chiếu với từng yêu cầu của đề bài: [docs/demo/kich_ban_demo.md](docs/demo/kich_ban_demo.md).
+Kịch bản demo từng bước, đối chiếu với từng yêu cầu của đề bài: [docs/demo/kich_ban_demo.md](docs/demo/kich_ban_demo.md) (15 phút); bản rút gọn 5 phút: [docs/demo/kich_ban_demo_5_phut.md](docs/demo/kich_ban_demo_5_phut.md).
