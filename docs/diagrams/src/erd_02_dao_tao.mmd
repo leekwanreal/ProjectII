@@ -1,0 +1,46 @@
+erDiagram
+  CLASSES ||--o{ CLASS_SESSIONS : "gồm các buổi"
+  TEACHERS ||--o{ CLASS_SESSIONS : "dạy"
+  CLASS_SESSIONS ||--o{ ATTENDANCE : "điểm danh"
+  REGISTRATIONS ||--o{ ATTENDANCE : "của học viên"
+  CLASSES ||--o{ ASSESSMENTS : "tổ chức"
+  REGISTRATIONS ||--o{ ASSESSMENTS : "kết quả"
+  CLASS_SESSIONS {
+    int session_id PK
+    int class_id FK
+    int session_no
+    date session_date
+    text shift
+    int teacher_id FK
+    text topic
+    text status
+  }
+  ATTENDANCE {
+    int attendance_id PK
+    int session_id FK
+    int registration_id FK
+    text status
+    text note
+  }
+  ASSESSMENTS {
+    int assessment_id PK
+    int class_id FK
+    int registration_id FK
+    text type
+    real score
+    date assessed_at
+  }
+  CLASSES {
+    int class_id PK
+    text code
+    text status
+  }
+  REGISTRATIONS {
+    int registration_id PK
+    int class_id FK
+    text status
+  }
+  TEACHERS {
+    int teacher_id PK
+    text full_name
+  }

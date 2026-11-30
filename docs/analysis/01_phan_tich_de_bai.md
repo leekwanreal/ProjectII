@@ -23,6 +23,7 @@
 | Khách / Học viên | Người xem thông tin, đăng ký học | Xem khoá/lớp, tra cứu lớp, đăng ký, thanh toán, thi đầu vào, chat |
 | Tư vấn viên (CONSULTANT) | Nhân viên tư vấn | Nhận & trả lời phiên chat |
 | Giáo vụ (ACADEMIC) | Nhân viên văn phòng đào tạo | Quản lý lớp, lịch, phòng; xếp lớp; mở/huỷ lớp; ghi nhận thu tiền mặt |
+| Giảng viên | Người đứng lớp (phần theo dõi đào tạo – mới thiết kế) | Điểm danh theo buổi, ghi tiến độ, nhập điểm kiểm tra |
 | Lãnh đạo trung tâm (DIRECTOR) | Ban giám đốc | Phê duyệt / từ chối tờ trình vượt sĩ số; xem báo cáo |
 | Hệ thống thanh toán (ngoài) | Cổng VNPay/MoMo (mô phỏng) | Xác nhận giao dịch |
 
@@ -44,6 +45,7 @@
 | FR-12 | Lập lịch học, phân phòng, phân giảng viên; mở/huỷ lớp | Giáo vụ | ✔ |
 | FR-13 | Phê duyệt tờ trình vượt sĩ số (tách lớp / giữ ngoại lệ / từ chối) | Lãnh đạo | ✔ |
 | FR-14 | Dashboard thống kê: doanh thu, phễu tuyển sinh, tình trạng sĩ số | Nhân viên | ✔ |
+| FR-15 | Theo dõi quá trình đào tạo: điểm danh theo buổi, tiến độ, kết quả kiểm tra, tổng kết khoá | Giảng viên, Giáo vụ | Thiết kế (chưa code) |
 
 ## 4. Quy tắc nghiệp vụ (Business Rules)
 

@@ -48,3 +48,17 @@
 - **Tác nhân:** Giáo vụ.
 - **Luồng chính:** 1) Chọn lớp, gán phòng/giảng viên/lịch (thứ – ca). 2) Hệ thống kiểm tra BR-05 (trùng phòng, trùng giảng viên, sức chứa). 3) Bấm "Mở lớp" → kiểm tra BR-08 → `IN_PROGRESS`.
 - **Ngoại lệ:** vi phạm → thông báo cụ thể lớp/ca bị trùng.
+
+## UC-10 Xem dashboard thống kê
+- **Tác nhân:** Lãnh đạo, Giáo vụ, Tư vấn viên. **Tiền điều kiện:** có tài khoản nhân viên.
+- **Luồng chính:** 1) Đăng nhập, hệ thống cấp token theo vai trò. 2) Hệ thống tổng hợp doanh thu, đăng ký mới, hồ sơ chờ xếp lớp, tờ trình chờ duyệt. 3) Hiển thị biểu đồ doanh thu – đăng ký 6 tháng, phễu tuyển sinh, sĩ số lớp so với ngưỡng, phân bố chứng chỉ và trình độ.
+- **Ngoại lệ:** sai mật khẩu → 401; quá 8 lần → 429; token hết hạn → về màn hình đăng nhập.
+
+## UC-11 Theo dõi quá trình đào tạo (mới phân tích – thiết kế, chưa lập trình)
+- **Tác nhân:** Giảng viên (chính), Giáo vụ. **Tiền điều kiện:** lớp `IN_PROGRESS`, giảng viên được phân công.
+- **Luồng chính:** 1) Giảng viên chọn lớp và buổi học theo lịch. 2) Hệ thống liệt kê học viên. 3) Đánh dấu có mặt / vắng / có phép, ghi nội dung buổi học. 4) Hệ thống lưu điểm danh, cập nhật chuyên cần và tiến độ. 5) Giữa và cuối khoá nhập điểm kiểm tra; giáo vụ xem tổng hợp, tổng kết khoá.
+- **Luồng phụ:** học viên vắng quá 20 % số buổi → vào danh sách cảnh báo cho giáo vụ.
+- **Dữ liệu thiết kế thêm:** `class_sessions`, `attendance`, `assessments` (xem `docs/diagrams/src/erd_02_dao_tao.mmd`).
+
+## Biểu đồ use case
+Biểu đồ tổng quát và 11 biểu đồ phân rã (mỗi use case một hình, use case con đánh số UC-xx.y, có «include» / «extend») được mô tả trong `docs/diagrams/src/usecases.json` và vẽ bằng `node tools/render-usecases.js`.

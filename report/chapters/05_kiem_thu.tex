@@ -84,7 +84,7 @@ i fail 0
 \end{table}
 
 \section{Ma trận truy vết yêu cầu}
-Bảng~\ref{tab:trace} nối từng yêu cầu của đề bài tới use case, mô-đun cài đặt và ca kiểm thử tương ứng, bảo đảm không yêu cầu nào bị bỏ sót và mọi quy tắc nghiệp vụ đều có kiểm thử.
+Bảng~\ref{tab:trace} nối từng yêu cầu của đề bài tới use case, mô-đun cài đặt và ca kiểm thử tương ứng, để kiểm tra không yêu cầu nào bị bỏ sót và mọi quy tắc nghiệp vụ đã lập trình đều có kiểm thử.
 
 \begin{xltabular}{\linewidth}{|L{2.7cm}|L{1.5cm}|Y|L{3.4cm}|}
   \caption{Truy vết yêu cầu – use case – mã nguồn – kiểm thử}\label{tab:trace}\\ \hline
@@ -103,8 +103,11 @@ Bảng~\ref{tab:trace} nối từng yêu cầu của đề bài tới use case, 
   FR-12, BR-05, BR-08 & UC-09 & \texttt{enrollment.updateArrangement}, \texttt{openClass}, \texttt{rules.findConflicts}, \texttt{canOpenClass} & TC-08, TC-21 – TC-24 \\ \hline
   BR-02, BR-03, BR-07 & – & \texttt{rules.evaluateClass}, view \texttt{v\_class\_enrollment} & TC-01, TC-02 \\ \hline
   FR-14 & UC-10 & \texttt{services/stats.js}, \texttt{public/js/admin.js} & API dashboard \\ \hline
+  FR-15 & UC-11 & Mới thiết kế: bảng \texttt{class\_sessions}, \texttt{attendance}, \texttt{assessments} (mục~\ref{sec:db-training}) & Chưa lập trình \\ \hline
   Bảo mật, phân quyền & – & \texttt{middleware/auth.js}, \texttt{middleware/throttle.js} & TC-15, TC-16, TC-30 \\ \hline
 \end{xltabular}
 
 \section{Kiểm thử giao diện}
-Ngoài kiểm thử tự động, toàn bộ giao diện được chạy thử trên trình duyệt Chrome (độ phân giải 1440×900 và giả lập điện thoại 390×844) bằng công cụ \texttt{tools/screenshots.js}: công cụ tự đăng nhập từng vai trò, đi qua các màn hình, gõ tin nhắn chat ở cả hai phía và chụp ảnh – các ảnh trong Chương~\ref{ch:impl} được tạo ra từ kịch bản này. Quá trình chạy thử đã giúp phát hiện và sửa các lỗi: đường dẫn thư viện Chart.js bị chặn bởi trường \texttt{exports} của gói; xung đột tên lớp CSS giữa khối người dùng và bong bóng tin nhắn; lớp đang học bị gợi ý ưu tiên cho học viên mới (đã bổ sung trọng số giảm cho lớp đã khai giảng).
+Ngoài kiểm thử tự động, em chạy thử toàn bộ giao diện trên trình duyệt Chrome ở hai kích thước màn hình (1440×900 và giả lập điện thoại 390×844), lần lượt với ba tài khoản tư vấn viên, giáo vụ và lãnh đạo, theo kịch bản ở Phụ lục~\ref{app:setup}. Các ảnh màn hình trong Chương~\ref{ch:impl} được chụp bằng script \texttt{tools/screenshots.js} để có thể chụp lại nhanh mỗi khi giao diện thay đổi.
+
+Một số lỗi em phát hiện khi chạy thử và đã sửa: biểu đồ thống kê không hiển thị do sai đường dẫn tới thư viện Chart.js; khi xếp lớp, lớp đã khai giảng được gợi ý trước lớp đang tuyển sinh; khối thông tin người dùng ở thanh bên bị trùng tên lớp CSS với bong bóng tin nhắn nên hiển thị sai màu.

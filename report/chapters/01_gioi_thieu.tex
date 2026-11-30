@@ -19,7 +19,7 @@ Khi các khâu này được làm thủ công (bảng tính, tin nhắn, giấy 
 \end{notebox}
 
 \section{Bóc tách đề bài}
-Bước đầu tiên là chuyển từng câu chữ của đề bài thành yêu cầu có thể kiểm chứng và gán mã để truy vết xuyên suốt tài liệu, mã nguồn và kiểm thử (Bảng~\ref{tab:boc-tach}).
+Trước hết em tách từng ý của đề bài thành yêu cầu cụ thể và đánh mã cho từng yêu cầu, để sau này đối chiếu được giữa tài liệu, mã nguồn và kiểm thử (Bảng~\ref{tab:boc-tach}).
 
 \begin{xltabular}{\linewidth}{|c|L{4.6cm}|Y|c|}
   \caption{Bóc tách đề bài thành yêu cầu}\label{tab:boc-tach}\\ \hline
@@ -32,13 +32,13 @@ Bước đầu tiên là chuyển từng câu chữ của đề bài thành yêu
   3 & Đồng ý học → thu học phí → kiểm tra đầu vào & Hồ sơ đăng ký có vòng đời; chỉ hồ sơ đã nộp phí mới được thi & FR-04..07, BR-01 \\ \hline
   4 & Kết quả kiểm tra chuyển về văn phòng để xếp lớp & Lưu kết quả, quy đổi CEFR; giáo vụ xếp lớp theo trình độ & FR-11, BR-06 \\ \hline
   5 & Offline: đủ 20 mở lớp, tối đa 30, > 30 lãnh đạo quyết định & Ngưỡng sĩ số + quy trình tờ trình phê duyệt & BR-03, 04, FR-13 \\ \hline
-  6 & Online: < 20 nhưng không ít hơn 10 & Ngưỡng mở lớp online = 10 & BR-02 \\ \hline
+  6 & Online: < 20 nhưng không ít hơn 10 & Ngưỡng mở lớp Online = 10 & BR-02 \\ \hline
   7 & Lập lịch, phân phòng lớp Offline & Lịch theo thứ – ca; kiểm tra trùng phòng, trùng giảng viên, sức chứa & FR-12, BR-05 \\ \hline
-  8 & Lưu trữ quá trình đào tạo & Trạng thái lớp (tuyển sinh → đang học → kết thúc), danh sách học viên từng lớp & FR-12, BR-08 \\ \hline
+  8 & Lưu trữ quá trình đào tạo & Trạng thái lớp (tuyển sinh → đang học → kết thúc), danh sách học viên từng lớp; điểm danh, tiến độ và kết quả học tập (mới thiết kế, chưa lập trình) & FR-12, FR-15, BR-08 \\ \hline
 \end{xltabular}
 
 \subsection{Những điểm đề bài chưa nói rõ và giả định}
-Trong quá trình phân tích, một số điểm đề bài không quy định cụ thể; báo cáo nêu rõ giả định để làm cơ sở thiết kế:
+Có một số điểm đề bài không quy định cụ thể. Em nêu rõ giả định của mình dưới đây để làm cơ sở thiết kế:
 \begin{itemize}
   \item \textbf{Sĩ số tối đa lớp Online:} đề bài không giới hạn. Hệ thống đặt tham số cấu hình \texttt{ONLINE\_MAX = 40} (giới hạn của phòng học trực tuyến), có thể thay đổi mà không sửa mã.
   \item \textbf{Ý nghĩa của “tách lớp”:} nếu chia đôi một lớp 31 học viên sẽ được 16 + 15 – cả hai lớp đều dưới ngưỡng 20 và không được mở. Vì vậy hệ thống phân biệt hai cách tách: \emph{chia đều} (chỉ hợp lệ khi tổng $\geq 40$) và \emph{tách phần dư} sang lớp mới tiếp tục tuyển sinh (phân tích chi tiết ở mục~\ref{sec:br}).
@@ -48,15 +48,15 @@ Trong quá trình phân tích, một số điểm đề bài không quy định 
 
 \section{Mục tiêu và phạm vi}
 \begin{itemize}
-  \item \textbf{Phân tích – thiết kế:} xây dựng đầy đủ tài liệu theo hướng đối tượng – yêu cầu, use case và đặc tả, biểu đồ hoạt động, tuần tự, trạng thái, lớp, thiết kế CSDL và kiến trúc.
-  \item \textbf{Lập trình:} ứng dụng web chạy được, có CSDL thật, hiện thực 4 chức năng bắt buộc; ngoài ra cài đặt thêm luồng thu phí – kiểm tra đầu vào – xếp lớp – phê duyệt sĩ số – lập lịch phòng học để \emph{chứng minh các quy tắc nghiệp vụ hoạt động đúng}, cùng dashboard thống kê cho văn phòng.
-  \item \textbf{Ngoài phạm vi:} tích hợp cổng thanh toán thật, gửi email/SMS, điểm danh – chấm điểm từng buổi học.
+  \item \textbf{Phân tích – thiết kế:} xây dựng tài liệu theo hướng đối tượng cho toàn bộ hệ thống: yêu cầu, use case tổng quát và phân rã, đặc tả use case, biểu đồ hoạt động, tuần tự, trạng thái, lớp, thiết kế CSDL và kiến trúc.
+  \item \textbf{Lập trình:} ứng dụng web chạy được, có CSDL thật, hiện thực 4 chức năng bắt buộc; ngoài ra cài đặt thêm luồng thu phí – kiểm tra đầu vào – xếp lớp – phê duyệt sĩ số – lập lịch phòng học để kiểm chứng được các quy tắc nghiệp vụ, cùng dashboard thống kê cho văn phòng.
+  \item \textbf{Giới hạn của phần lập trình:} cổng thanh toán và việc gửi email/SMS được mô phỏng; phần theo dõi quá trình đào tạo (điểm danh, tiến độ, kết quả học tập – UC-11) được phân tích và thiết kế nhưng chưa lập trình, vì không thuộc bốn chức năng bắt buộc.
 \end{itemize}
 
 \section{Phương pháp và công cụ}
 \begin{itemize}
   \item \textbf{Phương pháp:} phân tích thiết kế hướng đối tượng với UML 2.5 \cite{omg, fowler}; đặc tả use case theo khuôn mẫu của Cockburn \cite{cockburn}; quy trình phát triển lặp: phân tích → thiết kế → cài đặt → kiểm thử \cite{sommerville}.
-  \item \textbf{Biểu đồ:} viết dưới dạng mã nguồn (\textit{diagram as code}) trong thư mục \texttt{docs/diagrams/src}: use case, tuần tự, trạng thái, lớp, ERD dùng Mermaid \cite{mermaid}; riêng biểu đồ hoạt động cần các làn (swimlane) thẳng hàng nên được mô tả bằng tệp JSON và vẽ bằng công cụ tự viết \texttt{tools/render-swimlanes.js}. Lệnh \texttt{npm run diagrams} render toàn bộ thành ảnh PNG ngay trên máy – thay đổi thiết kế chỉ cần sửa văn bản và render lại.
+  \item \textbf{Biểu đồ:} các biểu đồ được mô tả bằng tệp văn bản trong thư mục \texttt{docs/diagrams/src} rồi vẽ thành ảnh bằng lệnh \texttt{npm run diagrams}. Biểu đồ tuần tự, trạng thái, lớp, ERD dùng Mermaid \cite{mermaid}. Biểu đồ use case và biểu đồ hoạt động cần đúng ký hiệu UML (tác nhân hình người, elip, làn bơi thẳng hàng) nên em viết hai công cụ nhỏ để vẽ từ tệp JSON: \texttt{tools/render-usecases.js} và \texttt{tools/render-swimlanes.js}. Khi thiết kế thay đổi chỉ cần sửa tệp mô tả và vẽ lại.
   \item \textbf{Lập trình web:} Node.js 24, Express 5 \cite{express}, Socket.IO 4 \cite{socketio}, SQLite qua better-sqlite3 \cite{sqlite, bsqlite}, HTML/CSS/JavaScript thuần, Chart.js \cite{chartjs}.
   \item \textbf{Kiểm thử:} bộ kiểm thử tích hợp sẵn của Node.js (\texttt{node:test}) \cite{nodetest}.
   \item \textbf{Báo cáo:} \LaTeX{} (XeLaTeX, MiKTeX) với phông Times New Roman.

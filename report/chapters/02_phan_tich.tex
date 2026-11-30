@@ -11,6 +11,7 @@
   Khách / Học viên & Người quan tâm khoá học; sau khi đăng ký trở thành học viên & Xem khoá/lớp, tra cứu lớp, đăng ký, nộp học phí, làm bài kiểm tra, chat tư vấn \\ \hline
   Tư vấn viên (\texttt{CONSULTANT}) & Nhân viên tư vấn tuyển sinh & Nhận phiên chat từ hàng đợi, trả lời realtime, kết thúc phiên \\ \hline
   Giáo vụ (\texttt{ACADEMIC}) & Nhân viên văn phòng đào tạo & Thu tiền mặt, xếp lớp, lập lịch, phân phòng, mở/huỷ lớp \\ \hline
+  Giảng viên & Người đứng lớp (tác nhân của phần theo dõi đào tạo – mới thiết kế) & Điểm danh theo buổi, ghi tiến độ, nhập điểm kiểm tra \\ \hline
   Lãnh đạo trung tâm (\texttt{DIRECTOR}) & Ban giám đốc & Phê duyệt tờ trình vượt sĩ số; xem báo cáo; có toàn quyền của giáo vụ \\ \hline
   Cổng thanh toán & Hệ thống bên ngoài (VNPay, MoMo, ngân hàng) & Xác nhận giao dịch học phí \\ \hline
 \end{xltabular}
@@ -36,8 +37,9 @@
   FR-12 & Lập lịch học, phân phòng, phân giảng viên; mở, huỷ, kết thúc lớp & Giáo vụ & $\checkmark$ \\ \hline
   FR-13 & Phê duyệt tờ trình vượt sĩ số: tách lớp / giữ ngoại lệ / từ chối & Lãnh đạo & $\checkmark$ \\ \hline
   FR-14 & Dashboard: doanh thu, phễu tuyển sinh, tình trạng sĩ số, phân bố trình độ & Nhân viên & $\checkmark$ \\ \hline
+  FR-15 & Theo dõi quá trình đào tạo: điểm danh theo buổi, tiến độ, kết quả kiểm tra, tổng kết khoá & Giảng viên, Giáo vụ & TK \\ \hline
 \end{xltabular}
-\noindent CN1–CN4 là 4 chức năng bắt buộc của đề bài; dấu $\checkmark$ là chức năng được cài đặt thêm để hoàn thiện luồng nghiệp vụ.
+\noindent CN1–CN4 là 4 chức năng bắt buộc của đề bài; dấu $\checkmark$ là chức năng em lập trình thêm để hoàn thiện luồng nghiệp vụ; TK là chức năng mới dừng ở mức phân tích – thiết kế.
 
 \section{Quy tắc nghiệp vụ}
 \label{sec:br}
@@ -58,11 +60,11 @@
 \end{xltabular}
 
 \subsection{Phân tích quy tắc tách lớp khi vượt sĩ số}
-Đề bài chỉ nói “nếu số học viên vượt quá 30 thì quyết định tách lớp thuộc quyền Lãnh đạo”. Tuy nhiên phải kết hợp với BR-03 mới thấy hết bài toán. Gọi $n = 30$ là số học viên đã xếp và $k \geq 1$ là số hồ sơ đang chờ, tổng $T = n + k$. Nếu tách thành hai lớp, mỗi lớp phải có ít nhất 20 học viên mới được mở, tức là:
+Đề bài chỉ nói “nếu số học viên vượt quá 30 thì quyết định tách lớp thuộc quyền Lãnh đạo”. Tuy nhiên quy định này phải được xét cùng với BR-03. Gọi $n = 30$ là số học viên đã xếp và $k \geq 1$ là số hồ sơ đang chờ, tổng $T = n + k$. Nếu tách thành hai lớp, mỗi lớp phải có ít nhất 20 học viên mới được mở, tức là:
 \[
   \left\lfloor T/2 \right\rfloor \geq 20 \iff T \geq 40 .
 \]
-Như vậy với $T = 31$ (trường hợp phổ biến nhất – chỉ một học viên dư) mà “chia đôi” thành $16 + 15$ thì \emph{cả hai lớp đều không đủ điều kiện mở}, đi ngược mục đích của việc tách lớp. Từ phân tích này, hệ thống đưa ra ba phương án và tự động đề xuất một phương án cho Lãnh đạo:
+Như vậy với $T = 31$ (trường hợp phổ biến nhất – chỉ một học viên dư) mà “chia đôi” thành $16 + 15$ thì \emph{cả hai lớp đều không đủ điều kiện mở}, đi ngược mục đích của việc tách lớp. Từ đó em thiết kế bốn phương án xử lý dưới đây, và để hệ thống đề xuất sẵn một phương án cho Lãnh đạo:
 
 \begin{rulebox}[Phương án xử lý tờ trình (hàm \texttt{proposeResolution})]
 \begin{enumerate}[leftmargin=1.6em]
@@ -85,16 +87,48 @@ Như vậy với $T = 31$ (trường hợp phổ biến nhất – chỉ một h
 
 \section{Mô hình use case}
 \subsection{Biểu đồ use case tổng quát}
-Hình~\ref{fig:uc0} thể hiện 10 use case chính. Bốn use case tô màu vàng là các chức năng bắt buộc phải lập trình; use case màu đỏ liên quan trực tiếp đến quy tắc sĩ số do Lãnh đạo quyết định.
-\fig[0.78\linewidth]{uc_00_tong_quat}{Biểu đồ use case tổng quát}{fig:uc0}
+Hình~\ref{fig:uc0} gồm 11 use case và 6 tác nhân. Bốn use case màu vàng là các chức năng bắt buộc phải lập trình; use case màu đỏ gắn với quy tắc sĩ số do Lãnh đạo quyết định. Lãnh đạo có đầy đủ quyền của Giáo vụ; để hình dễ đọc, biểu đồ chỉ nối Lãnh đạo với hai use case riêng của vai trò này. UC-11 mới được phân tích và thiết kế, chưa lập trình.
+\fig[0.8\linewidth]{uc_00_tong_quat}{Biểu đồ use case tổng quát}{fig:uc0}
 
 \subsection{Biểu đồ use case phân rã}
-Để tránh một biểu đồ quá lớn khiến chữ bị nhỏ, các use case được phân rã theo phân hệ (Hình~\ref{fig:uc1}–\ref{fig:uc5}).
-\fig[0.85\linewidth]{uc_01_tuyen_sinh}{Phân hệ Quảng bá – Tra cứu – Đăng ký}{fig:uc1}
-\fig[0.85\linewidth]{uc_02_chat}{Phân hệ Tư vấn trực tuyến}{fig:uc2}
-\fig[0.85\linewidth]{uc_03_thuphi_thi}{Phân hệ Thu học phí – Kiểm tra đầu vào}{fig:uc3}
-\fig[0.85\linewidth]{uc_04_xeplop}{Phân hệ Xếp lớp – Phê duyệt sĩ số}{fig:uc4}
-\fig[0.85\linewidth]{uc_05_lich_phong}{Phân hệ Lịch học – Phòng học – Đào tạo}{fig:uc5}
+Mỗi use case ở Hình~\ref{fig:uc0} được phân rã thành một biểu đồ riêng (Hình~\ref{fig:uc1} đến Hình~\ref{fig:uc11}). Trong mỗi biểu đồ:
+\begin{itemize}
+  \item use case con được đánh số theo use case gốc (ví dụ UC-03.2 là use case con thứ hai của UC-03);
+  \item quan hệ «include» chỉ bước luôn được thực hiện, quan hệ «extend» chỉ bước tuỳ chọn hoặc chỉ xảy ra khi có điều kiện;
+  \item elip màu đỏ là use case gắn với một quy tắc nghiệp vụ (BR), elip nét đứt là use case khác được gọi tới.
+\end{itemize}
+Bảng~\ref{tab:uc-list} tóm tắt 11 use case cùng hình phân rã và bảng đặc tả tương ứng.
+
+\begin{xltabular}{\linewidth}{|l|Y|L{3.3cm}|c|c|}
+  \caption{Danh sách use case, hình phân rã và bảng đặc tả}\label{tab:uc-list}\\ \hline
+  \headrow \hd{Mã} & \hd{Use case} & \hd{Tác nhân} & \hd{Phân rã} & \hd{Đặc tả} \\ \hline
+  \endfirsthead \hline
+  \headrow \hd{Mã} & \hd{Use case} & \hd{Tác nhân} & \hd{Phân rã} & \hd{Đặc tả} \\ \hline
+  \endhead
+  UC-01 & Xem thông tin khoá / lớp học (CN1) & Khách & H.~\ref{fig:uc1} & B.~\ref{tab:uc01} \\ \hline
+  UC-02 & Tra cứu danh sách lớp (CN3) & Khách & H.~\ref{fig:uc2} & B.~\ref{tab:uc02} \\ \hline
+  UC-03 & Đăng ký học (CN2) & Khách & H.~\ref{fig:uc3} & B.~\ref{tab:uc03} \\ \hline
+  UC-04 & Thanh toán học phí & Học viên, Cổng thanh toán, Giáo vụ & H.~\ref{fig:uc4} & B.~\ref{tab:uc04} \\ \hline
+  UC-05 & Kiểm tra trình độ đầu vào & Học viên, Giáo vụ & H.~\ref{fig:uc5} & B.~\ref{tab:uc05} \\ \hline
+  UC-06 & Tư vấn trực tuyến (CN4) & Khách, Tư vấn viên & H.~\ref{fig:uc6} & B.~\ref{tab:uc06} \\ \hline
+  UC-07 & Xếp lớp & Giáo vụ & H.~\ref{fig:uc7} & B.~\ref{tab:uc07} \\ \hline
+  UC-08 & Phê duyệt tờ trình vượt sĩ số & Lãnh đạo & H.~\ref{fig:uc8} & B.~\ref{tab:uc07} \\ \hline
+  UC-09 & Lập lịch, phân phòng, mở lớp & Giáo vụ & H.~\ref{fig:uc9} & B.~\ref{tab:uc09} \\ \hline
+  UC-10 & Xem dashboard thống kê & Lãnh đạo, Giáo vụ, Tư vấn viên & H.~\ref{fig:uc10} & B.~\ref{tab:uc10} \\ \hline
+  UC-11 & Theo dõi quá trình đào tạo (thiết kế) & Giảng viên, Giáo vụ & H.~\ref{fig:uc11} & B.~\ref{tab:uc11} \\ \hline
+\end{xltabular}
+
+\fig[0.98\linewidth]{uc_01_xem_thong_tin}{Phân rã UC-01 Xem thông tin khoá / lớp học}{fig:uc1}
+\fig[0.98\linewidth]{uc_02_tra_cuu_lop}{Phân rã UC-02 Tra cứu danh sách lớp}{fig:uc2}
+\fig[0.98\linewidth]{uc_03_dang_ky}{Phân rã UC-03 Đăng ký học}{fig:uc3}
+\fig[0.98\linewidth]{uc_04_thanh_toan}{Phân rã UC-04 Thanh toán học phí}{fig:uc4}
+\fig[0.98\linewidth]{uc_05_kiem_tra_dau_vao}{Phân rã UC-05 Kiểm tra trình độ đầu vào}{fig:uc5}
+\fig[0.98\linewidth]{uc_06_chat}{Phân rã UC-06 Tư vấn trực tuyến (chat)}{fig:uc6}
+\fig[0.98\linewidth]{uc_07_xep_lop}{Phân rã UC-07 Xếp lớp}{fig:uc7}
+\fig[0.98\linewidth]{uc_08_phe_duyet}{Phân rã UC-08 Phê duyệt tờ trình vượt sĩ số}{fig:uc8}
+\fig[0.98\linewidth]{uc_09_lich_phong_mo_lop}{Phân rã UC-09 Lập lịch, phân phòng, mở lớp}{fig:uc9}
+\fig[0.98\linewidth]{uc_10_dashboard}{Phân rã UC-10 Xem dashboard thống kê}{fig:uc10}
+\fig[0.98\linewidth]{uc_11_theo_doi_dao_tao}{Phân rã UC-11 Theo dõi quá trình đào tạo (thiết kế, chưa lập trình)}{fig:uc11}
 
 \subsection{Đặc tả use case}
 \newcommand{\ucrow}[2]{\textbf{#1} & #2 \\ \hline}
@@ -102,6 +136,15 @@ Hình~\ref{fig:uc0} thể hiện 10 use case chính. Bốn use case tô màu và
   \xltabular{\linewidth}{|>{\columncolor{lightgray}}L{3.3cm}|Y|}
   \caption{#1}\label{#2}\\ \hline
   \endfirsthead \hline \endhead}{\endxltabular}
+
+\begin{ucspec}{Đặc tả UC-01 Xem thông tin khoá / lớp học (CN1)}{tab:uc01}
+  \ucrow{Tác nhân}{Khách}
+  \ucrow{Mục đích}{Nắm được khoá học, lớp học và quy định mở lớp trước khi đăng ký}
+  \ucrow{Tiền điều kiện}{Không}
+  \ucrow{Luồng chính}{1. Khách mở trang chủ; hệ thống hiển thị quy định mở lớp (Online từ 10 học viên, Offline 20–30) và quy trình nhập học 4 bước.\newline 2. Hệ thống gọi \texttt{GET /api/courses} và hiển thị danh mục khoá học đang công bố: chứng chỉ, mục tiêu, số giờ, học phí, số lớp Online/Offline đang tuyển, ngày khai giảng gần nhất.\newline 3. Khách chọn một khoá; hệ thống hiển thị mô tả, lộ trình, chuẩn đầu ra và các lớp đang mở (hình thức, lịch học, phòng, giảng viên, sĩ số so với ngưỡng mở lớp).}
+  \ucrow{Luồng thay thế}{2a. Khách lọc danh mục theo loại chứng chỉ.\newline 3a. Khách bấm “Đăng ký”: chuyển sang UC-03 với khoá đã chọn.}
+  \ucrow{Hậu điều kiện}{Không thay đổi dữ liệu}
+\end{ucspec}
 
 \begin{ucspec}{Đặc tả UC-02 Tra cứu danh sách lớp (CN3)}{tab:uc02}
   \ucrow{Tác nhân}{Khách}
@@ -118,6 +161,14 @@ Hình~\ref{fig:uc0} thể hiện 10 use case chính. Bốn use case tô màu và
   \ucrow{Luồng chính}{1. Khách mở form (trực tiếp hoặc từ nút “Đăng ký lớp này”, form tự điền khoá, hình thức, ca, lớp).\newline 2. Nhập họ tên, ngày sinh, SĐT, email, khoá học, hình thức, ca mong muốn, lớp mong muốn, ghi chú.\newline 3. Hệ thống kiểm tra hợp lệ phía trình duyệt rồi gửi \texttt{POST /api/registrations}.\newline 4. Máy chủ kiểm tra lại toàn bộ dữ liệu; tìm học viên cũ theo email/SĐT, nếu chưa có thì tạo mới.\newline 5. Tạo hồ sơ trạng thái \texttt{PENDING\_PAYMENT}, cấp mã \texttt{DK-YYYY-NNNN}.\newline 6. Hiển thị mã hồ sơ, học phí và nút “Nộp học phí ngay”.}
   \ucrow{Ngoại lệ}{3a/4a. Dữ liệu sai: trả 400 kèm lỗi theo từng trường, form tô đỏ trường lỗi.\newline 4b. Học viên đã có hồ sơ hiệu lực cho cùng khoá: trả 409 kèm mã hồ sơ cũ.\newline 4c. Email và SĐT thuộc hai học viên khác nhau: trả 409.\newline 4d. Lớp mong muốn không thuộc khoá hoặc khác hình thức: trả 400.}
   \ucrow{Hậu điều kiện}{Có bản ghi \texttt{students} (nếu mới) và \texttt{registrations}}
+\end{ucspec}
+
+\begin{ucspec}{Đặc tả UC-04 Thanh toán học phí}{tab:uc04}
+  \ucrow{Tác nhân}{Học viên, Cổng thanh toán; hoặc Giáo vụ (thu tiền mặt)}
+  \ucrow{Tiền điều kiện}{Hồ sơ ở trạng thái \texttt{PENDING\_PAYMENT}}
+  \ucrow{Luồng chính}{1. Học viên tra cứu hồ sơ bằng mã hồ sơ + SĐT.\newline 2. Chọn phương thức (VNPay, MoMo, chuyển khoản) và xác nhận.\newline 3. Cổng thanh toán xác nhận giao dịch (mô phỏng).\newline 4. Trong một giao dịch CSDL: tạo bản ghi \texttt{payments} với số tiền bằng học phí khoá, cập nhật hồ sơ sang \texttt{PAID}.}
+  \ucrow{Luồng thay thế}{2a. Học viên nộp tiền mặt tại quầy: giáo vụ bấm “Thu tiền mặt”, hệ thống ghi nhận người thu.}
+  \ucrow{Ngoại lệ}{Hồ sơ đã thanh toán → 409; hồ sơ đã huỷ → 409; tra sai mã/SĐT nhiều lần → 429 (khoá tạm).}
 \end{ucspec}
 
 \begin{ucspec}{Đặc tả UC-05 Kiểm tra trình độ đầu vào}{tab:uc05}
@@ -143,14 +194,6 @@ Hình~\ref{fig:uc0} thể hiện 10 use case chính. Bốn use case tô màu và
   \ucrow{Ngoại lệ UC-08}{Giữ ngoại lệ khi phòng không đủ chỗ → 422; tờ trình đã xử lý → 409; người không phải Lãnh đạo → 403.}
 \end{ucspec}
 
-\begin{ucspec}{Đặc tả UC-04 Thanh toán học phí}{tab:uc04}
-  \ucrow{Tác nhân}{Học viên, Cổng thanh toán; hoặc Giáo vụ (thu tiền mặt)}
-  \ucrow{Tiền điều kiện}{Hồ sơ ở trạng thái \texttt{PENDING\_PAYMENT}}
-  \ucrow{Luồng chính}{1. Học viên tra cứu hồ sơ bằng mã hồ sơ + SĐT.\newline 2. Chọn phương thức (VNPay, MoMo, chuyển khoản) và xác nhận.\newline 3. Cổng thanh toán xác nhận giao dịch (mô phỏng).\newline 4. Trong một giao dịch CSDL: tạo bản ghi \texttt{payments} với số tiền bằng học phí khoá, cập nhật hồ sơ sang \texttt{PAID}.}
-  \ucrow{Luồng thay thế}{2a. Học viên nộp tiền mặt tại quầy: giáo vụ bấm “Thu tiền mặt”, hệ thống ghi nhận người thu.}
-  \ucrow{Ngoại lệ}{Hồ sơ đã thanh toán → 409; hồ sơ đã huỷ → 409; tra sai mã/SĐT nhiều lần → 429 (khoá tạm).}
-\end{ucspec}
-
 \begin{ucspec}{Đặc tả UC-09 Lập lịch, phân phòng, mở lớp}{tab:uc09}
   \ucrow{Tác nhân}{Giáo vụ}
   \ucrow{Tiền điều kiện}{Lớp ở trạng thái \texttt{RECRUITING} hoặc \texttt{IN\_PROGRESS}}
@@ -159,16 +202,34 @@ Hình~\ref{fig:uc0} thể hiện 10 use case chính. Bốn use case tô màu và
   \ucrow{Luồng thay thế}{Huỷ lớp đang tuyển sinh: các hồ sơ trong lớp trở về \texttt{TESTED}, tờ trình đang chờ (nếu có) được đóng.}
 \end{ucspec}
 
+\begin{ucspec}{Đặc tả UC-10 Xem dashboard thống kê}{tab:uc10}
+  \ucrow{Tác nhân}{Lãnh đạo trung tâm, Giáo vụ, Tư vấn viên}
+  \ucrow{Tiền điều kiện}{Nhân viên có tài khoản}
+  \ucrow{Luồng chính}{1. Nhân viên đăng nhập; hệ thống kiểm tra mật khẩu và cấp token theo vai trò.\newline 2. Hệ thống tổng hợp số liệu (\texttt{GET /api/admin/dashboard}): doanh thu tháng này so với tháng trước, số đăng ký mới, số hồ sơ chờ xếp lớp, số tờ trình chờ duyệt.\newline 3. Hiển thị biểu đồ doanh thu và đăng ký 6 tháng, phễu tuyển sinh, sĩ số từng lớp đang tuyển sinh so với ngưỡng mở lớp, phân bố theo chứng chỉ và trình độ đầu vào.}
+  \ucrow{Luồng thay thế}{3a. Bấm vào một lớp trong danh sách sĩ số: mở chi tiết lớp (UC-09).}
+  \ucrow{Ngoại lệ}{1a. Sai mật khẩu: 401; sai quá 8 lần trong 10 phút: 429 (khoá tạm).\newline 2a. Token hết hạn: quay về màn hình đăng nhập.}
+\end{ucspec}
+
+\begin{ucspec}{Đặc tả UC-11 Theo dõi quá trình đào tạo (thiết kế)}{tab:uc11}
+  \ucrow{Tác nhân}{Giảng viên (chính), Giáo vụ}
+  \ucrow{Tiền điều kiện}{Lớp ở trạng thái \texttt{IN\_PROGRESS}; giảng viên được phân công dạy lớp}
+  \ucrow{Luồng chính}{1. Giảng viên đăng nhập, chọn lớp mình dạy và buổi học theo lịch.\newline 2. Hệ thống liệt kê học viên của lớp.\newline 3. Giảng viên đánh dấu có mặt / vắng / vắng có phép cho từng học viên và ghi nội dung buổi học.\newline 4. Hệ thống lưu điểm danh, cập nhật tỉ lệ chuyên cần và tiến độ của lớp.\newline 5. Giữa khoá và cuối khoá, giảng viên nhập điểm kiểm tra; giáo vụ xem tổng hợp và tổng kết khoá.}
+  \ucrow{Luồng thay thế}{3a. Giảng viên sửa điểm danh trong ngày.\newline 4a. Học viên vắng quá 20\% số buổi: hệ thống đưa vào danh sách cảnh báo cho giáo vụ.}
+  \ucrow{Hậu điều kiện}{Có bản ghi buổi học, điểm danh, điểm kiểm tra của lớp}
+  \ucrow{Ghi chú}{Use case này mới được phân tích và thiết kế (mục~\ref{sec:db-training}), chưa lập trình trong sản phẩm.}
+\end{ucspec}
+
 \section{Ma trận phân quyền}
 \begin{table}[H]\centering
 \caption{Ma trận phân quyền theo vai trò}\label{tab:rbac}
-\begin{tabular}{|l|c|c|c|c|}
+\begin{tabular}{|l|c|c|c|c|c|}
   \hline
-  \headrow \hd{Chức năng} & \hd{Khách} & \hd{Tư vấn viên} & \hd{Giáo vụ} & \hd{Lãnh đạo} \\ \hline
-  Xem, tra cứu, đăng ký, nộp phí, làm bài & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ \\ \hline
-  Trả lời chat tư vấn & & $\checkmark$ & & $\checkmark$ \\ \hline
-  Xem dashboard, danh sách hồ sơ, lớp & & $\checkmark$ & $\checkmark$ & $\checkmark$ \\ \hline
-  Thu tiền mặt, xếp lớp, lập lịch, mở/huỷ lớp & & & $\checkmark$ & $\checkmark$ \\ \hline
-  Phê duyệt tờ trình vượt sĩ số & & & & $\checkmark$ \\ \hline
+  \headrow \hd{Chức năng} & \hd{Khách} & \hd{Tư vấn viên} & \hd{Giáo vụ} & \hd{Giảng viên} & \hd{Lãnh đạo} \\ \hline
+  Xem, tra cứu, đăng ký, nộp phí, làm bài & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ \\ \hline
+  Trả lời chat tư vấn & & $\checkmark$ & & & $\checkmark$ \\ \hline
+  Xem dashboard, danh sách hồ sơ, lớp & & $\checkmark$ & $\checkmark$ & & $\checkmark$ \\ \hline
+  Thu tiền mặt, xếp lớp, lập lịch, mở/huỷ lớp & & & $\checkmark$ & & $\checkmark$ \\ \hline
+  Điểm danh, nhập điểm (thiết kế) & & & & $\checkmark$ & \\ \hline
+  Phê duyệt tờ trình vượt sĩ số & & & & & $\checkmark$ \\ \hline
 \end{tabular}
 \end{table}

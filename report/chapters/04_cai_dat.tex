@@ -13,7 +13,7 @@
   Giao diện & HTML5, CSS3, JavaScript thuần & Không cần bước build; hệ thống thiết kế tự viết (biến CSS, chế độ sáng/tối) \\ \hline
   Biểu đồ thống kê & Chart.js 4 & Phục vụ cục bộ từ \texttt{node\_modules}, chạy offline \\ \hline
   Kiểm thử & \texttt{node:test}, socket.io-client & Có sẵn trong Node.js, không cần thư viện ngoài \\ \hline
-  Biểu đồ UML & Mermaid CLI, công cụ swimlane tự viết & Biểu đồ dạng mã, render cục bộ bằng trình duyệt có sẵn \\ \hline
+  Biểu đồ UML & Mermaid CLI, hai công cụ vẽ tự viết & Biểu đồ mô tả bằng tệp văn bản, vẽ ngay trên máy bằng trình duyệt có sẵn; use case và hoạt động vẽ đúng ký hiệu UML \\ \hline
 \end{tabularx}
 \end{table}
 
@@ -33,8 +33,9 @@ ProjectII/
 |   `-- db/                 schema.sql, connection.js, seed.js, questions.js
 |-- public/                 index.html (cổng học viên), admin.html (dashboard), css/, js/
 |-- tests/                  rules.test.js, api.test.js, chat.test.js
-|-- docs/                   analysis/*.md, diagrams/src/*.mmd -> diagrams/png/*.png
-|-- tools/                  render-diagrams.js, render-swimlanes.js, screenshots.js
+|-- docs/                   analysis/*.md, diagrams/src/ (mmd, json) -> diagrams/png/*.png
+|-- tools/                  render-diagrams.js, render-usecases.js, render-swimlanes.js,
+|                           screenshots.js
 `-- report/                 báo cáo LaTeX (main.tex, chapters/, images/)
 \end{PlainCode}
 \captionof{lstlisting}{Cấu trúc thư mục dự án}\label{lst:tree}
@@ -129,7 +130,7 @@ Tư vấn viên kết nối socket kèm token trong \texttt{handshake.auth}; má
 \begin{itemize}
   \item \textbf{Mật khẩu:} \texttt{scrypt} với salt ngẫu nhiên 16 byte; so sánh bằng \texttt{timingSafeEqual}.
   \item \textbf{Phiên đăng nhập:} token \texttt{payload.chữ\_ký} ký HMAC-SHA256, hết hạn sau 12 giờ; middleware \texttt{requireStaff(...roles)} kiểm tra vai trò cho từng API.
-  \item \textbf{SQL injection:} 100\% truy vấn dùng placeholder \texttt{?}; kiểm thử với chuỗi \verb|' OR 1=1 --| trả về danh sách rỗng.
+  \item \textbf{SQL injection:} mọi truy vấn đều dùng placeholder \texttt{?}; kiểm thử với chuỗi \verb|' OR 1=1 --| trả về danh sách rỗng.
   \item \textbf{XSS:} mọi dữ liệu người dùng (tên, tin nhắn chat) được escape trước khi chèn vào HTML.
   \item \textbf{Dữ liệu cá nhân:} tra cứu hồ sơ phải khớp cả mã và SĐT; sai một trong hai đều trả cùng thông báo 404 để không lộ thông tin.
   \item \textbf{Chống dò tìm:} middleware \texttt{failureThrottle} đếm số lần thất bại theo địa chỉ IP – sai mật khẩu 8 lần hoặc tra sai mã hồ sơ/SĐT 15 lần trong 10 phút thì bị khoá tạm (HTTP 429); thao tác thành công sẽ xoá bộ đếm.

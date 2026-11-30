@@ -148,8 +148,8 @@
 \end{frame}
 
 \begin{frame}{Bóc tách đề bài thành yêu cầu có mã truy vết}
-  \small
-  \begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{4.6cm}|>{\raggedright\arraybackslash}X|l|}
+  \footnotesize\renewcommand{\arraystretch}{1.05}
+  \begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{5.2cm}|>{\raggedright\arraybackslash}X|l|}
     \hline
     \headrow \hd{Câu trong đề bài} & \hd{Yêu cầu hệ thống} & \hd{Mã} \\ \hline
     Đăng tải lớp, phân loại Online/Offline & Danh mục khoá học, lớp học có thuộc tính hình thức & FR-01, 02 \\ \hline
@@ -157,12 +157,13 @@
     Thu học phí rồi kiểm tra đầu vào & Hồ sơ có vòng đời; chưa nộp phí thì không được thi & BR-01 \\ \hline
     Kết quả về văn phòng để xếp lớp & Quy đổi CEFR, xếp lớp theo trình độ & FR-11, BR-06 \\ \hline
     Offline 20–30, vượt 30 lãnh đạo quyết định & Ngưỡng sĩ số + quy trình tờ trình phê duyệt & BR-03, 04 \\ \hline
-    Online không ít hơn 10 & Ngưỡng mở lớp online = 10 & BR-02 \\ \hline
+    Online không ít hơn 10 & Ngưỡng mở lớp Online = 10 & BR-02 \\ \hline
     Lập lịch, phân phòng & Kiểm tra trùng phòng, trùng giảng viên, sức chứa & BR-05, 08 \\ \hline
+    Lưu trữ quá trình đào tạo & Vòng đời lớp, danh sách học viên; điểm danh, kết quả học tập (mới thiết kế) & FR-12, 15 \\ \hline
   \end{tabularx}
-  \vspace{6pt}
+  \vspace{3pt}
 
-  \textbf{Kết quả:} 14 yêu cầu chức năng (FR) · 8 quy tắc nghiệp vụ (BR) · 5 tác nhân · 10 use case
+  \small\textbf{Kết quả:} 15 yêu cầu chức năng (FR) · 8 quy tắc nghiệp vụ (BR) · 6 tác nhân · 11 use case
 \end{frame}
 
 \begin{frame}{Tác nhân và use case tổng quát}
@@ -176,13 +177,92 @@
         \item \textbf{Tư vấn viên:} nhận phiên chat, trả lời
         \item \textbf{Giáo vụ:} xếp lớp, lịch – phòng, mở lớp
         \item \textbf{Lãnh đạo:} phê duyệt vượt sĩ số
+        \item \textbf{Giảng viên:} điểm danh, kết quả học tập (UC-11, mới thiết kế)
         \item \textbf{Cổng thanh toán:} xác nhận giao dịch
       \end{itemize}
-      \vspace{4pt}
+      \vspace{3pt}
       {\small \colorbox{yellow!35}{Vàng}: 4 chức năng bắt buộc lập trình\\
-      \colorbox{hustred!18}{Đỏ}: quyết định thuộc Lãnh đạo}
+      \colorbox{hustred!18}{Đỏ}: quyết định thuộc Lãnh đạo\\[2pt]
+      11 slide tiếp theo: phân rã từng use case.}
     \end{column}
   \end{columns}
+\end{frame}
+
+\begin{frame}{Phân rã UC-01 Xem thông tin khoá / lớp học}
+  \centering
+  \includegraphics[width=0.94\linewidth,height=0.70\textheight,keepaspectratio]{uc_01_xem_thong_tin}\par
+  \vspace{3pt}
+  {\small Khách xem danh mục khoá học, lọc theo chứng chỉ, mở chi tiết để xem lộ trình và các lớp đang mở.}
+\end{frame}
+
+\begin{frame}{Phân rã UC-02 Tra cứu danh sách lớp}
+  \centering
+  \includegraphics[width=0.94\linewidth,height=0.70\textheight,keepaspectratio]{uc_02_tra_cuu_lop}\par
+  \vspace{3pt}
+  {\small Danh sách luôn kèm trạng thái sĩ số (BR-02, BR-03); các bộ lọc là tuỳ chọn; từ kết quả có thể chuyển sang đăng ký.}
+\end{frame}
+
+\begin{frame}{Phân rã UC-03 Đăng ký học}
+  \centering
+  \includegraphics[width=0.94\linewidth,height=0.70\textheight,keepaspectratio]{uc_03_dang_ky}\par
+  \vspace{3pt}
+  {\small Bốn bước bắt buộc: nhập thông tin, kiểm tra hợp lệ, kiểm tra trùng hồ sơ, cấp mã hồ sơ.}
+\end{frame}
+
+\begin{frame}{Phân rã UC-04 Thanh toán học phí}
+  \centering
+  \includegraphics[width=0.94\linewidth,height=0.70\textheight,keepaspectratio]{uc_04_thanh_toan}\par
+  \vspace{3pt}
+  {\small Hai cách nộp: trực tuyến qua cổng thanh toán, hoặc tiền mặt do giáo vụ ghi nhận.}
+\end{frame}
+
+\begin{frame}{Phân rã UC-05 Kiểm tra trình độ đầu vào}
+  \centering
+  \includegraphics[width=0.94\linewidth,height=0.70\textheight,keepaspectratio]{uc_05_kiem_tra_dau_vao}\par
+  \vspace{3pt}
+  {\small BR-01: phải nộp học phí mới được thi; kết quả CEFR chuyển về văn phòng cho giáo vụ.}
+\end{frame}
+
+\begin{frame}{Phân rã UC-06 Tư vấn trực tuyến (chat)}
+  \centering
+  \includegraphics[width=0.94\linewidth,height=0.70\textheight,keepaspectratio]{uc_06_chat}\par
+  \vspace{3pt}
+  {\small Khách mở phiên; tư vấn viên xem hàng đợi và nhận phiên; hai bên nhắn tin thời gian thực.}
+\end{frame}
+
+\begin{frame}{Phân rã UC-07 Xếp lớp}
+  \centering
+  \includegraphics[width=0.94\linewidth,height=0.70\textheight,keepaspectratio]{uc_07_xep_lop}\par
+  \vspace{3pt}
+  {\small Lớp Offline đã đủ 30 thì không xếp tiếp mà lập tờ trình gửi Lãnh đạo (BR-04).}
+\end{frame}
+
+\begin{frame}{Phân rã UC-08 Phê duyệt tờ trình vượt sĩ số}
+  \centering
+  \includegraphics[width=0.94\linewidth,height=0.70\textheight,keepaspectratio]{uc_08_phe_duyet}\par
+  \vspace{3pt}
+  {\small Lãnh đạo chọn tách lớp, giữ ngoại lệ hoặc từ chối; hệ thống đề xuất sẵn một phương án.}
+\end{frame}
+
+\begin{frame}{Phân rã UC-09 Lập lịch, phân phòng, mở lớp}
+  \centering
+  \includegraphics[width=0.94\linewidth,height=0.70\textheight,keepaspectratio]{uc_09_lich_phong_mo_lop}\par
+  \vspace{3pt}
+  {\small Đổi lịch, phòng, giảng viên đều qua kiểm tra trùng lịch và sức chứa (BR-05); mở lớp phải đạt BR-08.}
+\end{frame}
+
+\begin{frame}{Phân rã UC-10 Xem dashboard thống kê}
+  \centering
+  \includegraphics[width=0.94\linewidth,height=0.70\textheight,keepaspectratio]{uc_10_dashboard}\par
+  \vspace{3pt}
+  {\small Cả ba vai trò nhân viên đều xem được sau khi đăng nhập.}
+\end{frame}
+
+\begin{frame}{Phân rã UC-11 Theo dõi quá trình đào tạo}
+  \centering
+  \includegraphics[width=0.94\linewidth,height=0.70\textheight,keepaspectratio]{uc_11_theo_doi_dao_tao}\par
+  \vspace{3pt}
+  {\small Mới phân tích và thiết kế (điểm danh, tiến độ, kết quả học tập), chưa lập trình.}
 \end{frame}
 
 \begin{frame}{Điểm phân tích then chốt: “tách lớp” khi vượt 30}
@@ -550,8 +630,8 @@ function placementDecision({ cls, enrolled, registration, studentLevel, reason }
     \begin{column}{0.5\linewidth}
       \begin{exampleblock}{Đã làm được}
         \begin{itemize}
-          \item Phân tích: 14 FR, 8 BR có mã truy vết
-          \item Thiết kế: 21 biểu đồ UML/ERD dạng mã nguồn, CSDL 14 bảng
+          \item Phân tích: 15 FR, 8 BR có mã truy vết
+          \item Thiết kế: 28 biểu đồ (11 use case phân rã), CSDL 14 bảng
           \item Ứng dụng web chạy thật: 4 chức năng bắt buộc + thu phí, kiểm tra đầu vào, xếp lớp, phê duyệt, lịch – phòng, dashboard
           \item 78 ca kiểm thử tự động đạt 100\%
         \end{itemize}

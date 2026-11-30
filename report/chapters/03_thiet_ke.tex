@@ -13,7 +13,7 @@ Các biểu đồ hoạt động dùng làn (swimlane) để phân định trác
 \fig[0.92\linewidth]{act_01_dangky_thuphi_thi}{Hoạt động: Đăng ký – Thu học phí – Kiểm tra đầu vào}{fig:act1}
 Hình~\ref{fig:act1} cho thấy điểm kiểm soát BR-01: nhánh “Hồ sơ đã PAID?” nằm trong làn hệ thống, nên kể cả khi người dùng gọi API trực tiếp (bỏ qua giao diện) cũng không thể làm bài khi chưa nộp phí.
 \fig[0.92\linewidth]{act_02_xeplop_pheduyet}{Hoạt động: Xếp lớp và xử lý vượt sĩ số}{fig:act2}
-Trong Hình~\ref{fig:act2}, lớp Online và Offline đi theo hai nhánh khác nhau: lớp Online đầy thì từ chối và yêu cầu chọn lớp khác, còn lớp Offline đủ 30 thì chuyển sang luồng tờ trình cho Lãnh đạo – đúng tinh thần đề bài “quyết định tách lớp thuộc quyền Lãnh đạo”.
+Trong Hình~\ref{fig:act2}, lớp Online và Offline đi theo hai nhánh khác nhau: lớp Online đầy thì từ chối và yêu cầu chọn lớp khác, còn lớp Offline đủ 30 thì chuyển sang luồng tờ trình cho Lãnh đạo – đúng với yêu cầu của đề bài “quyết định tách lớp thuộc quyền Lãnh đạo”.
 \fig[0.85\linewidth]{act_03_chat}{Hoạt động: Tư vấn trực tuyến}{fig:act3}
 \fig[0.95\linewidth]{act_04_tracuu}{Hoạt động: Tra cứu danh sách lớp}{fig:act4}
 
@@ -24,10 +24,10 @@ Trong Hình~\ref{fig:act2}, lớp Online và Offline đi theo hai nhánh khác n
 \fig[0.95\linewidth]{seq_04_xeplop_pheduyet}{Tuần tự: Xếp lớp và phê duyệt tờ trình}{fig:seq4}
 
 \section{Biểu đồ trạng thái}
-Hệ thống tách bạch hai loại trạng thái của lớp học:
+Lớp học có hai loại trạng thái được xử lý khác nhau:
 \begin{itemize}
   \item \textbf{Trạng thái vòng đời} được lưu trong CSDL: \texttt{RECRUITING}, \texttt{IN\_PROGRESS}, \texttt{COMPLETED}, \texttt{CANCELLED}. Chỉ thay đổi bằng thao tác có chủ đích (mở lớp, kết thúc, huỷ).
-  \item \textbf{Trạng thái sĩ số} được \emph{tính toán} mỗi lần đọc từ sĩ số và số hồ sơ chờ: \texttt{BELOW\_MIN}, \texttt{ELIGIBLE}, \texttt{FULL}, \texttt{PENDING\_APPROVAL}, \texttt{OVER\_CAPACITY} (các trạng thái con trong Hình~\ref{fig:st1}). Nhờ vậy không bao giờ xảy ra tình huống “lớp ghi là đủ điều kiện mở nhưng thực tế đã có học viên rút”.
+  \item \textbf{Trạng thái sĩ số} được \emph{tính toán} mỗi lần đọc từ sĩ số và số hồ sơ chờ: \texttt{BELOW\_MIN}, \texttt{ELIGIBLE}, \texttt{FULL}, \texttt{PENDING\_APPROVAL}, \texttt{OVER\_CAPACITY} (các trạng thái con trong Hình~\ref{fig:st1}). Cách này tránh được tình huống lớp được ghi là đủ điều kiện mở nhưng thực tế đã có học viên rút.
 \end{itemize}
 \fig[0.42\linewidth]{st_01_lop}{Biểu đồ trạng thái của Lớp học}{fig:st1}
 \fig[0.62\linewidth]{st_02_hoso}{Biểu đồ trạng thái của Hồ sơ đăng ký}{fig:st2}
@@ -78,6 +78,23 @@ FROM classes c;
 \end{minipage}\par\medskip
 Kết hợp chỉ mục \texttt{ix\_reg\_class\_status(class\_id, status)}, truy vấn này vẫn nhanh với quy mô một trung tâm (hàng nghìn hồ sơ).
 
+\subsection{Thiết kế dữ liệu cho theo dõi quá trình đào tạo}
+\label{sec:db-training}
+Đề bài yêu cầu lưu trữ toàn bộ quá trình đào tạo. Trong sản phẩm đã lập trình, phần này mới gồm trạng thái vòng đời của lớp và danh sách học viên từng lớp. Để đáp ứng đầy đủ UC-11, em thiết kế thêm ba bảng (Hình~\ref{fig:erd2}, Bảng~\ref{tab:dict2}); các bảng này chưa được tạo trong CSDL của sản phẩm.
+\fig[0.8\linewidth]{erd_02_dao_tao}{Lược đồ ERD mở rộng cho theo dõi quá trình đào tạo (thiết kế)}{fig:erd2}
+
+\begin{xltabular}{\linewidth}{|L{3.2cm}|L{4.2cm}|Y|}
+  \caption{Các bảng thiết kế thêm cho UC-11}\label{tab:dict2}\\ \hline
+  \headrow \hd{Bảng} & \hd{Cột chính} & \hd{Ràng buộc / ý nghĩa} \\ \hline
+  \endfirsthead \hline
+  \headrow \hd{Bảng} & \hd{Cột chính} & \hd{Ràng buộc / ý nghĩa} \\ \hline
+  \endhead
+  \texttt{class\_sessions} & class\_id, session\_no, session\_date, shift, teacher\_id, topic, status & Mỗi dòng là một buổi học của lớp, sinh ra từ lịch học (thứ – ca); \texttt{UNIQUE(class\_id, session\_no)}; \texttt{status} $\in$ \{PLANNED, DONE, CANCELLED\}; \texttt{topic} ghi nội dung đã dạy để theo dõi tiến độ \\ \hline
+  \texttt{attendance} & session\_id, registration\_id, status, note & \texttt{UNIQUE(session\_id, registration\_id)}; \texttt{status} $\in$ \{PRESENT, ABSENT, EXCUSED\}; chỉ điểm danh cho hồ sơ đang \texttt{ENROLLED} ở lớp đó \\ \hline
+  \texttt{assessments} & class\_id, registration\_id, type, score, assessed\_at & \texttt{type} $\in$ \{MIDTERM, FINAL, MOCK\}; \texttt{UNIQUE(class\_id, registration\_id, type)}; điểm trong khoảng 0–10 \\ \hline
+\end{xltabular}
+Tỉ lệ chuyên cần của một học viên được tính từ bảng \texttt{attendance} (số buổi có mặt chia cho số buổi đã học), tương tự cách tính sĩ số ở trên, nên không cần lưu thêm cột tổng hợp.
+
 \section{Thiết kế API}
 \begin{xltabular}{\linewidth}{|l|L{6.3cm}|Y|}
   \caption{Các API chính}\label{tab:api}\\ \hline
@@ -107,6 +124,6 @@ Mã lỗi HTTP được dùng nhất quán: 400 dữ liệu sai, 401 chưa đăn
 \section{Thiết kế giao diện}
 \begin{itemize}
   \item \textbf{Cổng học viên} là trang đơn gồm các khu vực: giới thiệu và quy định mở lớp, danh mục khoá học (CN1), tra cứu lớp (CN3), form đăng ký (CN2), cửa sổ tra cứu hồ sơ – thanh toán – làm bài, và widget chat nổi ở góc màn hình (CN4).
-  \item \textbf{Dashboard quản trị} có thanh điều hướng bên trái với 5 mục: Tổng quan, Hồ sơ \& xếp lớp, Lớp học \& lịch, Phê duyệt sĩ số, Tư vấn trực tuyến; huy hiệu đỏ báo số việc đang chờ (cập nhật realtime).
-  \item Màu sắc nhất quán cho trạng thái sĩ số: vàng – chưa đủ ngưỡng, xanh lá – đủ điều kiện mở, xanh dương – đủ 30, đỏ – chờ Lãnh đạo duyệt. Thanh sĩ số có vạch đánh dấu ngưỡng mở lớp (10 hoặc 20) giúp nhìn là biết lớp còn thiếu bao nhiêu học viên.
+  \item \textbf{Dashboard quản trị} có thanh điều hướng bên trái với 5 mục: Tổng quan, Hồ sơ \& xếp lớp, Lớp học \& lịch, Phê duyệt sĩ số, Tư vấn trực tuyến; số màu đỏ cạnh mỗi mục báo số việc đang chờ (số phiên chat chờ được cập nhật theo thời gian thực).
+  \item Màu sắc nhất quán cho trạng thái sĩ số: vàng – chưa đủ ngưỡng, xanh lá – đủ điều kiện mở, xanh dương – đủ 30, đỏ – chờ Lãnh đạo duyệt. Thanh sĩ số có vạch đánh dấu ngưỡng mở lớp (10 hoặc 20) để thấy ngay lớp còn thiếu bao nhiêu học viên.
 \end{itemize}

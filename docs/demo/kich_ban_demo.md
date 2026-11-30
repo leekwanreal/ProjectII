@@ -20,6 +20,14 @@
    | Trần Thị Bình | 0987654321 | Đã nộp – chờ thi | DK-____-____ |
    | Lê Hoàng Cường | 0905123456 | Đã thi (B1) – chờ xếp lớp | DK-____-____ |
 
+   **Tài khoản văn phòng** (mật khẩu đều là `123456`; ở màn hình đăng nhập có sẵn nút bấm để điền nhanh):
+
+   | Tài khoản | Vai trò | Dùng ở bước |
+   |---|---|---|
+   | `tuvan1` | Tư vấn viên | Bước 4 (chat) |
+   | `giaovu` | Giáo vụ | Bước 5 (xếp lớp, sĩ số, lịch – phòng) |
+   | `lanhdao` | Lãnh đạo trung tâm | Bước 6 (phê duyệt tách lớp) |
+
 2. Mở **2 cửa sổ trình duyệt đặt cạnh nhau**:
    - **Cửa sổ A** (Chrome thường) – vai **Học viên**: `http://localhost:3000`
    - **Cửa sổ B** (cửa sổ ẩn danh / Edge) – vai **Văn phòng**: `http://localhost:3000/admin`
@@ -196,7 +204,7 @@ Sau đó:
 | Offline tối đa 30 | 5d.1 – 5d.4 |
 | Vượt 30: tách lớp do Lãnh đạo quyết định | 5d.4 – 5d.6, Bước 6 |
 | Lập lịch học, phân phòng cho lớp Offline | 5e |
-| Lưu trữ, theo dõi quá trình đào tạo | 5.0 (dashboard), vòng đời lớp ở 5a.5 / 5b.3 / 5e.5, Bước 6 |
+| Lưu trữ, theo dõi quá trình đào tạo | 5.0 (dashboard), vòng đời lớp ở 5a.5 / 5b.3 / 5e.5, Bước 6. Phần điểm danh, kết quả học tập (UC-11) **mới phân tích – thiết kế, không có trong demo** – xem Hình 2.12 và mục 3.6.4 của báo cáo |
 | Phân quyền tư vấn viên / giáo vụ / lãnh đạo | 4.9, 5d.6, Bước 6 |
 
 ## Phương án dự phòng
@@ -217,4 +225,5 @@ Sau đó:
 - **Hai giáo vụ cùng xếp học viên thứ 31 thì sao?** Mỗi thao tác xếp lớp chạy trong một giao dịch; CSDL có partial unique index chỉ cho 1 tờ trình PENDING / lớp, hồ sơ thứ hai được bổ sung vào cùng tờ trình.
 - **Hai tư vấn viên cùng nhận một phiên?** Máy chủ chỉ cho phiên ở trạng thái WAITING được nhận một lần; người thứ hai nhận lỗi (có ca kiểm thử tự động).
 - **Thanh toán có thật không?** Cổng VNPay / MoMo được mô phỏng (sinh mã giao dịch); điểm tích hợp thật là API `POST /api/registrations/:code/pay`.
-- **Chưa làm được gì?** Điểm danh, nhập điểm từng buổi; bài thi mới có trắc nghiệm (chưa có nghe / nói).
+- **Chưa làm được gì?** Phần theo dõi quá trình đào tạo (điểm danh, tiến độ, nhập điểm – UC-11) mới được phân tích và thiết kế (biểu đồ use case phân rã, đặc tả, 3 bảng dữ liệu), chưa lập trình vì nằm ngoài 4 chức năng bắt buộc; bài thi mới có trắc nghiệm (chưa có nghe / nói).
+- **Use case phân rã ở đâu?** Báo cáo mục 2.5.2: mỗi use case trong biểu đồ tổng quát có một biểu đồ phân rã riêng (Hình 2.2 – 2.12); slide có 11 trang tương ứng ngay sau biểu đồ tổng quát.
